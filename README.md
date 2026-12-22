@@ -88,7 +88,3 @@ The subject's minimum operation-count targets are fewer than 2,000 operations fo
 - [Big O notation](https://en.wikipedia.org/wiki/Big_O_notation)
 
 AI assistance was used to review the subject, organize project files, update the Makefile, and draft this README. It was not used to change the sorting algorithms' logic.
-
-Still
-cflags
-make re

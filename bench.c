@@ -48,12 +48,12 @@ static void	ft_putdouble_fd(double num, int fd)
 	ft_putnbr_fd(decimal, fd);
 }
 
-static int	total_operations(t_bench *bench)
+static int	total_operations(t_bench *stats)
 {
-	return (bench->sa + bench->sb + bench->ss
-		+ bench->pa + bench->pb
-		+ bench->ra + bench->rb + bench->rr
-		+ bench->rra + bench->rrb + bench->rrr);
+	return (stats->sa + stats->sb + stats->ss
+		+ stats->pa + stats->pb
+		+ stats->ra + stats->rb + stats->rr
+		+ stats->rra + stats->rrb + stats->rrr);
 }
 
 static void	print_count(const char *name, int count)
@@ -64,7 +64,9 @@ static void	print_count(const char *name, int count)
 	ft_putnbr_fd(count, 2);
 	ft_putstr_fd("\n", 2);
 }
-void	bench(double disorder, char *algorithm,char *complexity, t_bench *stats)
+
+void	bench(double disorder, const char *algorithm,
+		const char *complexity, t_bench *stats)
 {
 	ft_putstr_fd("[bench] Disorder: ", 2);
 	ft_putdouble_fd(disorder * 100, 2);

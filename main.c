@@ -6,6 +6,7 @@ static int	is_flag(char *arg)
 		|| ft_strcmp(arg, "--medium") == 0
 		|| ft_strcmp(arg, "--complex") == 0
 		|| ft_strcmp(arg, "--adaptive") == 0
+		|| ft_strcmp(arg, "--small") == 0
 		|| ft_strcmp(arg, "--bench") == 0);
 }
 
@@ -33,6 +34,8 @@ static int	exit_error(t_stack **a)
 
 static const char	*bench_algorithm(char *flag, int size)
 {
+	if (size <= 5)
+		return ("Small");
 	if (ft_strcmp(flag, "--simple") == 0)
 		return ("Simple");
 	if (ft_strcmp(flag, "--medium") == 0)
@@ -44,12 +47,10 @@ static const char	*bench_algorithm(char *flag, int size)
 
 static const char	*bench_complexity(char *flag, int size)
 {
-	if (size <= 5)
-		return ("O(n^2)");
-	if (ft_strcmp(flag, "--simple") == 0)
+	if (size <= 5 || ft_strcmp(flag, "--simple") == 0)
 		return ("O(n^2)");
 	if (ft_strcmp(flag, "--medium") == 0)
-		return ("O(n sqrt(n))");
+		return ("O(n^2)");
 	if (ft_strcmp(flag, "--complex") == 0)
 		return ("O(n log n)");
 	return ("O(n^2)");
@@ -87,10 +88,12 @@ int	main(int ac, char **av)
 		return (exit_error(&stack_a));
 	if (duble_cates(stack_a) == 1)
 		return (exit_error(&stack_a));
+	size = stack_size(stack_a);
+	if (ft_strcmp(flag, "--small") == 0 && size > 5)
+		return (exit_error(&stack_a));
 	assign_index(stack_a);
 	initial_bench(&stats);
 	initial_disorder = disorder(stack_a);
-	size = stack_size(stack_a);
 	if (!is_sorted(stack_a))
 		sort_stack(&stack_a, &stack_b, flag, &stats);
 	if (bench_mode)

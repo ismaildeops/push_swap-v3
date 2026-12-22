@@ -5,6 +5,7 @@
 # include <stdlib.h>
 # include <stdio.h>
 # include <unistd.h>
+#include <limits.h>
 
 typedef struct s_bench
 {
@@ -30,7 +31,8 @@ typedef struct s_stack
 
 /* Benchmark */
 void	initial_bench(t_bench *bench);
-void	bench(double disorder, char *algorithm,char *complexity, t_bench *bench);
+void	bench(double disorder, const char *algorithm,
+		const char *complexity, t_bench *bench);
 double	disorder(t_stack *stack);
 
 /* Stack */

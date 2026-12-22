@@ -10,24 +10,22 @@
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "../push_swap.h"
+
 static int	is_space(char c)
 {
 	return (c == ' ' || (c >= 9 && c <= 13));
 }
 
-static int	overflow_value(int sign)
-{
-	if (sign == 1)
-		return (-1);
-	return (0);
-}
-
 int	ft_atoi(const char *nptr)
 {
 	unsigned long	n;
+	unsigned long	limit;
 	int				digit;
 	int				sign;
 
+	if (!nptr)
+		return (0);
 	n = 0;
 	sign = 1;
 	while (is_space(*nptr))
@@ -38,13 +36,22 @@ int	ft_atoi(const char *nptr)
 			sign = -1;
 		nptr++;
 	}
+	limit = INT_MAX;
+	if (sign < 0)
+		limit = (unsigned long)INT_MAX + 1UL;
 	while (*nptr >= '0' && *nptr <= '9')
 	{
 		digit = *nptr - '0';
-		if (n > ((unsigned long)-1 / 2 - digit) / 10)
-			return (overflow_value(sign));
-		n = n * 10 + digit;
+		if (n > (limit - (unsigned long)digit) / 10)
+			return (0);
+		n = n * 10 + (unsigned long)digit;
 		nptr++;
 	}
-	return ((n * sign));
+	if (sign < 0)
+	{
+		if (n == (unsigned long)INT_MAX + 1UL)
+			return (INT_MIN);
+		return (-(int)n);
+	}
+	return ((int)n);
 }

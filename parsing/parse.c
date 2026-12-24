@@ -49,7 +49,7 @@ int	build_stack(t_stack **stack_a, int ac, char **av)
 	if (!stack_a || ac < 0 || (ac > 0 && !av))
 		return (-1);
 	*stack_a = NULL;
-	i = 0;
+	i = 1;
 	while (i < ac)
 	{
 		args = ft_split(av[i], ' ');

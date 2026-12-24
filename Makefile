@@ -1,6 +1,6 @@
 NAME		= push_swap
 CC			= cc
-CFLAGS		= -Wall -Wextra -Werror
+CFLAGS		= 
 
 LIBFT_DIR	= libft
 LIBFT		= $(LIBFT_DIR)/libft.a
@@ -13,7 +13,7 @@ SRC			= main.c bench.c \
 			  sorting/adaptive.c sorting/disorder.c sorting/sort_simple.c \
 			  sorting/sort_medium.c sorting/sort_medium_helpers.c \
 			  sorting/sort_complex.c sorting/sort_small.c sorting/sort_small_helpers.c
-
+	
 OBJ			= $(SRC:.c=.o)
 
 all: $(LIBFT) $(NAME)

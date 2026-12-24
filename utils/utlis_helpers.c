@@ -23,6 +23,28 @@ void free_split(char **args)
 	free(args);
 }
 
+void	sort_stack(t_stack **a, t_stack **b,
+		char *flag, t_bench *stats)
+{
+	if (stack_size(*a) <= 5)
+		sort_small(a, b, stack_size(*a), stats);
+	else if (ft_strcmp(flag, "--simple") == 0)
+		sort_simple(a, b, stats);
+	else if (ft_strcmp(flag, "--medium") == 0)
+		sort_medium(a, b, stats);
+	else if (ft_strcmp(flag, "--complex") == 0)
+		sort_complex(a, b, stats);
+	else
+		adaptive_sort(a, b, stats);
+}
+
+int	exit_error(t_stack **a)
+{
+	write(2, "Error\n", 6);
+	free_stack(a);
+	return (1);
+}
+
 void initial_bench(t_bench *bench)
 {
     bench->sa = 0;

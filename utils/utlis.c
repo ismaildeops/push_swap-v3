@@ -21,6 +21,19 @@ void assign_index(t_stack *stack_a)
     }
 }
 
+char	*bench_algorithm(char *flag, int size)
+{
+	if (size <= 5)
+		return ("Small");
+	if (ft_strcmp(flag, "--simple") == 0)
+		return ("Simple");
+	if (ft_strcmp(flag, "--medium") == 0)
+		return ("Medium");
+	if (ft_strcmp(flag, "--complex") == 0)
+		return ("Complex");
+	return ("Adaptive");
+}
+
 int is_sorted(t_stack *stack_a)
 {
     t_stack *next;

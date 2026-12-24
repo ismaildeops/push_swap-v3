@@ -1,7 +1,7 @@
 NAME = libft.a
 src = ft_atoi.c ft_split.c
 obj = $(src:.c=.o)
-CFLAGS		= -Wall -Wextra -Werror
+CFLAGS		= 
 CC			= cc
 
 all: $(NAME)

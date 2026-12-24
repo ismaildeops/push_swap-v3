@@ -34,7 +34,10 @@ void	initial_bench(t_bench *bench);
 void	bench(double disorder, const char *algorithm,
 		const char *complexity, t_bench *bench);
 double	disorder(t_stack *stack);
-
+int	exit_error(t_stack **a);
+void	sort_stack(t_stack **a, t_stack **b,
+		char *flag, t_bench *stats);
+char	*bench_algorithm(char *flag, int size);
 /* Stack */
 int		is_sorted(t_stack *stack_a);
 int		stack_size(t_stack *stack);

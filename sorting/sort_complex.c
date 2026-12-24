@@ -19,7 +19,7 @@ int get_max_bits(t_stack *a)
     while (max_num)
     {
         bits++;
-        max_num = max_num / 2;
+        max_num = max_num >> 1;
     }
     return (bits);
 }
